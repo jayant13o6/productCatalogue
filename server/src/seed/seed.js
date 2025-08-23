@@ -9,7 +9,7 @@ async function run() {
     await mongoose.connect(MONGODB_URI);
     console.log('Connected to Mongo for seeding');
     // await Product.collection.drop().catch(() => { });
-    const docs = genMany(100);
+    const docs = genMany(1000);
     await Product.insertMany(docs);
     console.log('Inserted', docs.length, 'products');
     await mongoose.disconnect();
